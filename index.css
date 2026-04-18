@@ -1,0 +1,257 @@
+:root {
+  --bg: #18171f;
+  --panel: #24232c;
+  --field: #24232c;
+  --text: #e6e5ea;
+  --muted: #817d92;
+  --accent: #a4ffaf;
+  --track: #18171f;
+  --danger: #f64a4a;
+  --warn: #fb7c58;
+  --mid: #f8cd65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: linear-gradient(180deg, #14131b 0%, #08070b 100%);
+  color: var(--text);
+  font-family: "Space Mono", monospace;
+}
+
+.app {
+  width: min(33.75rem, 100%);
+  display: grid;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--muted);
+}
+
+.password-field,
+.controls {
+  background: var(--panel);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#passwordOutput {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+#passwordOutput[data-empty="true"] {
+  opacity: 0.3;
+}
+
+.copy-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.copy-btn img {
+  width: 1.3rem;
+  height: 1.4rem;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+.copy-btn:hover img path,
+.copy-btn:focus-visible img path {
+  fill: var(--text);
+}
+
+.options {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.length-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.length-value {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) 50%, var(--track) 50%);
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid transparent;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: var(--track);
+  border-color: var(--accent);
+}
+
+.slider::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--text);
+  border: 2px solid transparent;
+}
+
+.slider::-moz-range-thumb:hover {
+  background: var(--track);
+  border-color: var(--accent);
+}
+
+.checks {
+  display: grid;
+  gap: 1rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check span {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--text);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.check input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  background-image: url("./images/icon-check.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.strength {
+  background: var(--bg);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  text-transform: uppercase;
+}
+
+.strength-label {
+  color: var(--muted);
+}
+
+.strength-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.strength-value {
+  font-size: 1.125rem;
+  min-width: 4ch;
+  text-align: right;
+}
+
+.bars {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bar {
+  width: 0.625rem;
+  height: 1.75rem;
+  border: 2px solid var(--text);
+  background: transparent;
+}
+
+.generate-btn {
+  width: 100%;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  text-transform: uppercase;
+  font: inherit;
+  padding: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.generate-btn:hover,
+.generate-btn:focus-visible {
+  background: transparent;
+  color: var(--accent);
+  outline: none;
+}
+
+.generate-btn img {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+@media (max-width: 32rem) {
+  .check {
+    gap: 1rem;
+  }
+
+  .password-field,
+  .controls {
+    padding: 1rem;
+  }
+}

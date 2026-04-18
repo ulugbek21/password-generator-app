@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <title>Frontend Mentor | Password generator app</title>
+</head>
+<body>
+  <main class="app">
+    <h1>Password Generator</h1>
+
+    <section class="password-field">
+      <p id="passwordOutput" data-empty="true">P4$5W0rD!</p>
+      <button class="copy-btn" id="copyBtn" type="button" aria-live="polite">
+        <span id="copyText">Copy</span>
+        <img src="./images/icon-copy.svg" alt="" aria-hidden="true">
+      </button>
+    </section>
+
+    <section class="controls">
+      <div class="options">
+        <div class="length-row">
+          <label for="lengthInput">Character Length</label>
+          <output id="lengthValue" class="length-value">10</output>
+        </div>
+        <input id="lengthInput" class="slider" type="range" min="4" max="20" value="10">
+
+        <div class="checks">
+          <label class="check">
+            <input id="includeUpper" type="checkbox" checked>
+            <span aria-hidden="true"></span>
+            Include Uppercase Letters
+          </label>
+
+          <label class="check">
+            <input id="includeLower" type="checkbox" checked>
+            <span aria-hidden="true"></span>
+            Include Lowercase Letters
+          </label>
+
+          <label class="check">
+            <input id="includeNumbers" type="checkbox" checked>
+            <span aria-hidden="true"></span>
+            Include Numbers
+          </label>
+
+          <label class="check">
+            <input id="includeSymbols" type="checkbox">
+            <span aria-hidden="true"></span>
+            Include Symbols
+          </label>
+        </div>
+
+        <div class="strength">
+          <span class="strength-label">Strength</span>
+          <div class="strength-value-wrap">
+            <span id="strengthText" class="strength-value">Medium</span>
+            <div class="bars" aria-hidden="true">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="generate-btn" type="button">
+          Generate
+          <img src="./images/icon-arrow-right.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
